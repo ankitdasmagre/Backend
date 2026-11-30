@@ -19,6 +19,9 @@ const userSchema = new mongoose.Schema(
         mobile:{
             type:Number,
 
+        },
+        gender:{
+            type:String
         }
         
     },

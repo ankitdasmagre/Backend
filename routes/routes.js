@@ -11,7 +11,7 @@ const Router = express.Router();
             // --- User Routes ---
 
 // 1. GET request for category
-Router.get('/user',userController.getUser);
+Router.get('/get-user',userController.getUser);
 
 // 2. POST request to push/add user
 Router.post('/create-user', userController.create_User);

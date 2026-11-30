@@ -6,10 +6,11 @@ const userCollection = require('../collection/userCollection');
 
 const userController = {
     getUser: async (req,res) =>{
+        const data = await userCollection.find()
         return res.status(200).json({
             status:200,
             message:"my second user ",
-            data:req.body
+            data:data
         });
     },
 
@@ -17,8 +18,8 @@ const userController = {
 // . POST request to push/add user
     create_User: async (req,res) =>{
         try{
-            const{name, email, password, mobile} = req.body;
-            const result = await userCollection.create({name, email, password, mobile});
+            const{fullName, email, password, phone, gender} = req.body;
+            const result = await userCollection.create({name:fullName, email, password, mobile: phone, gender});
             if(result){
                 return res.status(200).json({
                 status:200,
@@ -77,11 +78,11 @@ const userController = {
 // 3. PUT request to update an existing category by ID 
         updateUser: async (req,res) =>{
             try {
-                const{name, email, password, mobile} = req.body;
+                const{fullName, email, password, phone, gender} = req.body;
                 const _id = req.params.id;
                 const result = await userCollection.findByIdAndUpdate(
                     _id,
-                    {name, description},
+                    {name:fullName, email, password, mobile: phone, gender},
                     {new:true}
                 );
                 if(result){
@@ -103,7 +104,7 @@ const userController = {
 // 4. DELETE request to remove a category by ID
         deleteUser: async (req,res) =>{
             try {
-                const{name, email, password, mobile} = req.body;
+                // const{name, email, password, mobile} = req.body;
                 const _id = req.params.id;
                 const result = await userCollection.findByIdAndDelete(_id);
                 return res.status(200).json({
@@ -113,7 +114,7 @@ const userController = {
                     });
             } catch (error) {
                 return res.status(404).json({
-                status:200,
+                status:400,
                 message:"something wrong ! ",
                 data:error
                 });
