@@ -23,6 +23,11 @@ const productSchema = new mongoose.Schema(
             type:mongoose.Schema.Types.ObjectId,
             ref : 'Item',
             required: true,
+        },
+        item_price:{
+            type:Number,
+            ref : 'Item',
+            required: true,
         }
         
     },

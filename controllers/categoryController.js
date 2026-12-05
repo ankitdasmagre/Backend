@@ -131,7 +131,6 @@ const categoryController = {
 // 4. DELETE request to remove a category by ID
     deleteCategory: async (req,res) =>{
         try {
-            const{name, description} = req.body;
             const _id = req.params.id;
             const result = await categoryCollection.findByIdAndDelete(_id);
             return res.status(200).json({

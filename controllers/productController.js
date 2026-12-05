@@ -28,8 +28,8 @@ const productController ={
     },
     addProduct : async (req,res) =>{
         try {
-            const{product_name,product_description,brand_id,item_id} =req.body;
-            const result = await productCollection.create({product_name,product_description,brand_id,item_id});
+            const{product_name,product_description,brand_id,item_id,item_price} =req.body;
+            const result = await productCollection.create({product_name,product_description,brand_id,item_id,item_price});
             if(result){
                 return res.status(200).json({
                     status:200,
